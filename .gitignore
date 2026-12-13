@@ -1,0 +1,17 @@
+# Compiled artifacts & build outputs
+out/
+android/build/
+
+# Signing credentials & keystores (keep release secrets untracked)
+*.jks
+*.keystore
+android/keystore.properties
+
+# Local runtime state & caches
+data/
+logs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
