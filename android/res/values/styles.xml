@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PsiTheme" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/psi_bg</item>
+        <item name="android:colorBackground">@color/psi_bg</item>
+        <item name="android:statusBarColor">@color/psi_bg</item>
+        <item name="android:navigationBarColor">@color/psi_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+    <color name="psi_bg">#140f0a</color>
+</resources>
