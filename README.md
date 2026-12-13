@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/f4979419-de66-401f-b69b-6ec9ae59bc33" alt="Psi Logo" width="96" height="96" />
+  <img src="https://github.com/user-attachments/assets/13d5d84a-b4df-45d4-85d6-cce14300f634" alt="Psi Logo" width="96" height="96" />
   <h1>Psi (ψ)</h1>
   <p><strong>A fast, unified Anime, Manhwa, Manga &amp; Manhua streaming and reading platform for Web and Android.</strong></p>
 
