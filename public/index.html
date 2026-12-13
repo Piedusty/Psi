@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="yotsuba-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#140f0a">
+  <title>Psi — Anime, Manga &amp; Manhwa</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/hls.min.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button" title="Psi Home">
+        <img class="brand-logo-img" src="/logo.png" alt="Psi Logo">
+        <span class="brand-text">
+          <strong>Psi</strong>
+          <small>Anime · Comics</small>
+        </span>
+      </button>
+
+      <nav class="nav-pills" id="mainNav" aria-label="Primary">
+        <button class="nav-pill active" data-route="home" type="button">Discover</button>
+        <button class="nav-pill" data-route="anime" type="button">Anime</button>
+        <button class="nav-pill" data-route="manhwa" type="button">Manhwa</button>
+        <button class="nav-pill" data-route="manga" type="button">Manga</button>
+        <button class="nav-pill" data-route="schedule" type="button">Schedule</button>
+        <button class="nav-pill" data-route="downloaded" type="button">Offline</button>
+        <button class="nav-pill" data-route="library" type="button">Library</button>
+      </nav>
+
+      <div class="search-wrap" id="searchWrap">
+        <form class="search-bar" id="omniSearchForm" role="search" autocomplete="off">
+          <select id="searchScope" aria-label="Search Scope">
+            <option value="all">All</option>
+            <option value="anime">Anime</option>
+            <option value="manhwa">Manhwa</option>
+            <option value="manga">Manga</option>
+            <option value="manhua">Manhua</option>
+          </select>
+          <input id="omniSearchInput" type="search" size="1" placeholder="Search anime, manhwa, manga..." autocomplete="off" aria-label="Search titles">
+          <button class="search-submit-btn" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
+        </form>
+        <div class="search-suggestions" id="searchSuggestions" hidden role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-tool-btn mobile-only" id="mobileScheduleBtn" type="button" title="Schedule" aria-label="Release Schedule">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </button>
+
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Switch Yotsuba Light / Dark Theme" aria-label="Switch Theme">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
+          <span class="hide-mobile-label" id="themeToggleLabel">Yotsuba</span>
+        </button>
+
+        <button class="bridge-status-btn" id="openSettingsBtn" type="button" title="Psi Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="hide-mobile-label" id="engineBadgeText">Settings</span>
+          <span class="status-dot" id="engineDot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-root" id="appRoot">
+    <div class="loading-screen">
+      <div class="spinner"></div>
+      <p>Loading Psi catalog...</p>
+    </div>
+  </main>
+
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <button class="mb-nav-btn active" data-route="home" type="button" aria-label="Discover">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><polyline points="9 21 9 12 15 12 15 21"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="mb-nav-btn" data-route="anime" type="button" aria-label="Anime">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      <span>Anime</span>
+    </button>
+    <button class="mb-nav-btn" data-route="manhwa" type="button" aria-label="Manhwa">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+      <span>Manhwa</span>
+    </button>
+    <button class="mb-nav-btn" data-route="manga" type="button" aria-label="Manga">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+      <span>Manga</span>
+    </button>
+    <button class="mb-nav-btn" data-route="downloaded" type="button" aria-label="Offline Downloads">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Offline</span>
+    </button>
+    <button class="mb-nav-btn" data-route="library" type="button" aria-label="Library">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Library</span>
+    </button>
+  </nav>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <dialog class="modal-dialog" id="settingsDialog">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Playback &amp; Reader</span>
+          <h2>Psi Settings</h2>
+        </div>
+        <button class="icon-close" id="closeSettingsBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="settingsModalBody"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog reader-modal-dialog" id="readerChaptersDialog">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Chapters &amp; Scanlators</span>
+          <h2>Chapters</h2>
+        </div>
+        <button class="icon-close" id="closeReaderChaptersBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="readerChaptersBody"></div>
+    </div>
+  </dialog>
+
+  <dialog class="modal-dialog reader-modal-dialog" id="readerSettingsDialog">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Immersive Viewer</span>
+          <h2>Settings</h2>
+        </div>
+        <button class="icon-close" id="closeReaderSettingsBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="readerSettingsBody"></div>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
